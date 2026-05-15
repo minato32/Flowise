@@ -115,7 +115,10 @@ export const utilGetChatMessage = async ({
         },
         order: {
             createdDate: sortOrder === 'DESC' ? 'DESC' : 'ASC'
-        }
+        },
+        ...(page > 0 && pageSize > 0
+            ? { skip: pageSize * (page - 1), take: pageSize }
+            : {})
     })
 
     return messages
